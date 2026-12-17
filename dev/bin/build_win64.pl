@@ -181,8 +181,8 @@ my @gource_files = qw(
     data/beam.png
     data/file.png
     data/user.png
-    data/bloom.tga
-    data/bloom_alpha.tga
+    data/bloom.png
+    data/bloom_alpha.png
     data/gource.style
     data/fonts/FreeSans.ttf
     data/shaders/bloom.frag 

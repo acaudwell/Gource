@@ -71,9 +71,9 @@ Gource::Gource(FrameExporter* exporter) {
     slider.init();
 
     //only use bloom with alpha channel if transparent due to artifacts on some video cards
-    std::string bloom_tga = gGourceSettings.transparent ? "bloom_alpha.tga" : "bloom.tga";
+    std::string bloom_png = gGourceSettings.transparent ? "bloom_alpha.png" : "bloom.png";
 
-    bloomtex = texturemanager.grab(bloom_tga);
+    bloomtex = texturemanager.grab(bloom_png);
     beamtex  = texturemanager.grab("beam.png");
     usertex  = texturemanager.grab("user.png", true, GL_CLAMP_TO_EDGE);
 

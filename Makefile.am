@@ -66,7 +66,7 @@ gource_SOURCES = src/main.cpp ${sources}
 
 AM_CPPFLAGS = -DSDLAPP_RESOURCE_DIR=\"$(pkgdatadir)\"
 
-dist_pkgdata_DATA = data/beam.png data/bloom.tga data/bloom_alpha.tga data/file.png data/user.png data/gource.style
+dist_pkgdata_DATA = data/beam.png data/bloom.png data/bloom_alpha.png data/file.png data/user.png data/gource.style
 
 shadersdir = $(pkgdatadir)/shaders
 dist_shaders_DATA = data/shaders/shadow.vert data/shaders/shadow.frag data/shaders/bloom.vert data/shaders/bloom.frag data/shaders/text.vert data/shaders/text.frag
