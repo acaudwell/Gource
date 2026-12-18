@@ -327,6 +327,10 @@ options:
     --caption-offset X
             Caption horizontal offset (0 to centre captions).
 
+    --single-slot-captions
+            Replace the visible caption when a new one starts. If several
+            captions start in the same frame, show the last one in file order.
+
     -o, --output-ppm-stream FILE
             Output a PPM image stream to a file ('-' for STDOUT).
 
