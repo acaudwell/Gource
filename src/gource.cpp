@@ -16,6 +16,7 @@
 */
 
 #include "gource.h"
+#include <iterator>
 #include "core/png_writer.h"
 
 bool  gGourceDrawBackground  = true;
@@ -1810,6 +1811,19 @@ void Gource::logic(float t, float dt) {
         RCaption* caption = captions.front();
 
         if(caption->timestamp > currtime) break;
+
+        if(gGourceSettings.single_slot_captions) {
+            // Skip layout for superseded captions, including timestamp ties.
+            auto next = std::next(captions.begin());
+            if(next != captions.end() && (*next)->timestamp <= currtime) {
+                captions.pop_front();
+                delete caption;
+                continue;
+            }
+
+            for(RCaption* previous : active_captions) delete previous;
+            active_captions.clear();
+        }
 
         float y = caption_start_y;
 
