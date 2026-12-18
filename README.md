@@ -132,10 +132,10 @@ options:
             Background colour in hex.
 
     --background-image IMAGE
-            Set a background image.
+            Set a background image (PNG or JPEG).
 
     --logo IMAGE
-            Logo to display in the foreground.
+            Logo to display in the foreground (PNG or JPEG).
 
     --logo-offset XxY
             Offset position of the logo.

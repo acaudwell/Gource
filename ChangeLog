@@ -1,5 +1,7 @@
 0.57:
  * Handle loading indexed colour images (sokripon).
+ * Replaced TGA bloom images with PNGs.
+ * Only load PNG and JPEG images.
 
 0.56:
  * Added --author-time option (onlyJakob).
