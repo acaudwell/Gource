@@ -1811,6 +1811,14 @@ void Gource::logic(float t, float dt) {
 
         if(caption->timestamp > currtime) break;
 
+        // Process in file order so the last caption due this frame wins.
+        if(gGourceSettings.single_slot_captions) {
+            for(RCaption* active : active_captions) {
+                delete active;
+            }
+            active_captions.clear();
+        }
+
         float y = caption_start_y;
 
         while(1) {

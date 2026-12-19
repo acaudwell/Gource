@@ -321,6 +321,10 @@ options:
     --caption-colour FFFFFF
             Caption colour in hex.
 
+    --single-slot-captions
+            Replace the current caption instead of stacking. If several become
+            due in one frame, only the last is shown.
+
     --caption-duration SECONDS
             Caption duration.
 

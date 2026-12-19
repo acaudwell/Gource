@@ -182,6 +182,7 @@ if(extended_help) {
     printf("  --caption-file FILE         Caption file\n");
     printf("  --caption-size SIZE         Caption font size\n");
     printf("  --caption-colour FFFFFF     Caption colour in hex\n");
+    printf("  --single-slot-captions     Replace the visible caption when the next one starts.\n");
     printf("  --caption-duration SECONDS  Caption duration (default: 10.0)\n");
     printf("  --caption-offset X          Caption horizontal offset\n\n");
 
@@ -355,6 +356,7 @@ GourceSettings::GourceSettings() {
 
     arg_types["caption-file"]       = "string";
     arg_types["caption-size"]       = "int";
+    arg_types["single-slot-captions"] = "bool";
     arg_types["caption-duration"]   = "float";
     arg_types["caption-colour"]     = "string";
     arg_types["caption-offset"]     = "int";
@@ -478,6 +480,7 @@ void GourceSettings::setGourceDefaults() {
     highlight_dirs = false;
 
     caption_file     = "";
+    single_slot_captions = false;
     caption_duration = 10.0f;
     caption_size     = 16;
     caption_offset   = 0;
@@ -873,6 +876,8 @@ void GourceSettings::importGourceSettings(ConfFile& conffile, ConfSection* gourc
             conffile.entryException(entry, "caption file not found");
         }
     }
+
+    single_slot_captions = gource_settings->getBool("single-slot-captions");
 
     if((entry = gource_settings->getEntry("caption-duration")) != 0) {
 
