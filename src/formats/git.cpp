@@ -18,6 +18,8 @@
 #include "git.h"
 #include "../gource_settings.h"
 
+#include <boost/filesystem.hpp>
+
 #ifndef _MSC_VER
 #include <unistd.h>
 #endif
@@ -142,6 +144,18 @@ GitCommitLog::GitCommitLog(const std::string& logfile) : RCommitLog(logfile, 'u'
     }
 }
 
+bool GitCommitLog::isRepository(const boost::filesystem::path& dir) {
+    boost::system::error_code ec;
+    if(is_directory(dir / ".git", ec) || is_regular_file(dir / ".git", ec)) {
+        return true;
+    }
+
+    // Bare repositories keep the Git data directly in the supplied directory.
+    return is_regular_file(dir / "HEAD", ec) &&
+           is_directory(dir / "objects", ec) &&
+           is_directory(dir / "refs", ec);
+}
+
 BaseLog* GitCommitLog::generateLog(const std::string& dir) {
     //get working directory
     char cwd_buff[1024];
@@ -150,11 +164,7 @@ BaseLog* GitCommitLog::generateLog(const std::string& dir) {
         return 0;
     }
 
-    //does directory have a .git ?
-    std::string gitdir = dir + std::string("/.git");
-    struct stat dirinfo;
-    int stat_rc = stat(gitdir.c_str(), &dirinfo);
-    if(stat_rc!=0 || !(dirinfo.st_mode & S_IFDIR || dirinfo.st_mode & S_IFREG)) {
+    if(!isRepository(dir)) {
         return 0;
     }
 

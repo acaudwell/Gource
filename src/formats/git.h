@@ -20,6 +20,8 @@
 
 #include "commitlog.h"
 
+#include <boost/filesystem/path.hpp>
+
 class GitCommitLog : public RCommitLog {
 protected:
     bool parseCommit(RCommit& commit);
@@ -28,6 +30,7 @@ protected:
 public:
     GitCommitLog(const std::string& logfile);
     
+    static bool isRepository(const boost::filesystem::path& dir);
     static std::string logCommand();
 };
 
